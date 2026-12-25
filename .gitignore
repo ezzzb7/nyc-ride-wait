@@ -1,0 +1,30 @@
+# 数据集（由 scripts/download_data.py 下载生成）
+data/*
+!data/.gitkeep
+*.part
+
+# 研究实验输出
+research/outputs/
+research/outputs_final/
+research/panel_30min.*
+research/panel_summary.json
+research/长等待预警Demo.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+experiments/cross_month/data/
+experiments/cross_month/results/
+experiments/cross_month/models/
+experiments/cross_month/01_*.html
+.env
+.env.*

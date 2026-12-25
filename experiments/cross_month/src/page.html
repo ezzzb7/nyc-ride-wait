@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候车观察站 · 纽约网约车长等待预警</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163242;background:#f3f5f4;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}header{background:#102e40;color:white}header>div,main{max-width:1390px;margin:auto;padding:0 3%}header>div,.row,.between,nav,.control,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,.between{justify-content:space-between}header>div{min-height:74px;padding-top:10px;padding-bottom:10px}.brand{display:flex;gap:14px;align-items:center}.brand b{font-size:21px}.brand i{font:bold 17px/36px Georgia;text-align:center;width:42px;border-radius:5px;background:#ffca65;color:#102e40}.brand span{color:#bcd3de;font-size:13px;border-left:1px solid #597586;padding-left:14px}button,select,input{font:inherit;cursor:pointer;max-width:100%;color:inherit}button,select{border-radius:7px;border:1px solid #cfdadf;background:white;padding:7px 12px;min-height:39px;font-size:14px}button:hover,select:hover{border-color:#148582}button:disabled{opacity:.45;cursor:default}nav button{color:#c8dee6;background:transparent;border:0}nav button.on{background:#315162;color:white}button.primary,button.on{color:white;background:#096d70;border-color:#096d70}main{padding-bottom:50px}.intro{padding:21px 0 16px}.intro h1{font-size:25px;line-height:1.45}.sub,small,label{color:#526b77;font-size:13px}small{display:block}.tag{display:inline-block;font-size:12px;letter-spacing:1px;color:#0b6868;background:#ddefea;padding:5px 10px;border-radius:4px}.panel,.control{background:white;border:1px solid #dfe6e6;border-radius:12px;padding:20px;min-width:0}.control{padding:13px 18px;gap:14px;margin-bottom:15px;align-items:end}.control label{display:grid;gap:3px}.control button{min-height:40px}.grow{flex:1;min-width:100px}.two{display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1.22fr);gap:16px;align-items:start}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.cards>div{background:#f2f6f7;padding:12px 14px;border-radius:8px}.cards strong{display:block;font-size:29px;line-height:1.5}.cards .alert,.alert{color:#ac4024;background:#fff0e8}.cards .safe,.safe{background:#e6f4f0;color:#096967}.cards span{font-size:13px}.eyebrow{font-size:12px;letter-spacing:1px;color:#0b706f;font-weight:650}h2{font-size:19px}h3{font-size:16px}.legend{font-size:12px;color:#526b77;gap:15px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.mapbox{position:relative;margin:12px 0;border-radius:9px;overflow:hidden;background:#e6eff1}.mapbox svg{width:100%;height:366px;display:block}.mapbox path{stroke:white;stroke-width:1;vector-effect:non-scaling-stroke;fill:#d3dfe1;fill-rule:evenodd}.mapbox path[data-active]{cursor:pointer}.mapbox path.chosen,.mapbox path[data-active]:hover{stroke:#0c2434;stroke-width:3}.mapbox button{position:absolute;bottom:12px;right:12px;font-size:12px;min-height:33px}.mapbox p{position:absolute;left:8px;top:8px;font-size:12px;background:#ffffffec;padding:4px 8px;pointer-events:none;max-width:90%}.muted{color:#627c88}.note{font-size:14px;padding:12px 14px;background:#f0f5f8;border-left:3px solid #75a3b6;margin-top:12px}.verify{padding:15px;border-radius:8px;margin:12px 0}.verify b{font-size:18px}#chart{display:block;width:100%;margin-top:5px}#zone{max-width:310px}#status{font-size:13px;color:#546e7b}.rank{display:grid;gap:5px;margin-top:9px}.rank button{display:flex;align-items:center;text-align:left;gap:8px;min-height:31px;padding:4px 7px;border:0;background:#f5f8fa;font-size:13px}.rank .name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rank button b{min-width:55px;text-align:right}.rank .hot{color:#ad4427}.stack{display:grid;gap:16px}.scroller{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;text-align:right;white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid #e0e8e8}th{text-align:right;background:#f3f7f7;font-size:13px}td:first-child,th:first-child{text-align:left}.em{background:#ebf6f3}details{margin:12px 0 0}summary{cursor:pointer;color:#116e71}footer{margin-top:22px;border-top:1px solid #d9e3e3;padding-top:12px;font-size:13px;color:#556e76}a{color:#126c70}.bar{height:13px;background:#dfe9eb;overflow:hidden;border-radius:4px}.bar div{height:100%;background:#137b7b}.compare{display:grid;grid-template-columns:90px 1fr 61px;gap:12px;align-items:center;margin:15px 0}.compare b{text-align:right}.narrative{max-width:940px}.narrative p{margin:9px 0 15px}.narrative h3{margin-top:15px}.separator{border-top:1px solid #e2e8e8;margin:16px 0 12px}.examples{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}.examples button{font-size:13px;min-height:32px;padding:4px 9px}.examples button:disabled{display:none}[hidden]{display:none!important}@media(max-width:930px){.two{grid-template-columns:1fr}.brand span{display:none}.mapbox svg{height:335px}.control{gap:9px}.brand b{font-size:18px}.panel{padding:16px}}@media(max-width:550px){.intro h1{font-size:21px}.cards{gap:5px}.cards>div{padding:8px}.cards strong{font-size:22px}.cards span{font-size:12px}nav{gap:2px}.mapbox svg{height:295px}.control .grow{display:none}#zone{max-width:100%;width:100%}.control label{max-width:100%}.control button{padding:5px 9px}header>div{gap:6px}.control{padding:11px}.row{gap:6px}}
+@media(min-width:1050px) and (max-height:840px){
+ header>div{min-height:54px;padding-top:5px;padding-bottom:5px}
+ .intro{padding:10px 0}
+ .intro h1{font-size:22px}
+ .panel{padding:14px}
+ .control{gap:9px;padding:8px 14px;margin-bottom:10px}
+ .mapbox svg{height:268px}
+ .mapbox{margin:6px 0}
+ .cards{margin:10px 0}
+ .cards>div{padding:7px 10px}
+ #chart{height:130px}
+ .verify{padding:8px 10px;margin:6px 0}
+ .separator{margin:8px 0}
+ .rank button{min-height:28px;padding:2px 6px}
+ .examples{margin-top:8px}
+ .stack{gap:10px}
+ #study table td,#study table th{padding:6px 8px}
+ .note{margin:8px 0;padding:8px}
+}
+</style></head>
+<body>
+<header><div><div class="brand"><i>NY</i><b>候车观察站</b><span>纽约网约车 · 2025 年 6 月回放 · 9 月复验</span></div><nav><button class="on" data-tab="live">预测与核验</button><button data-tab="study">实验对照</button><button data-tab="about">数据与方法</button></nav></div></header>
+<main>
+<section id="live">
+<div class="between intro"><div><h1>下一个时段，哪些区域可能等车更久？</h1><p class="sub">20 个高上车量区域 · 纽约当地时间 · 选择历史时点后，浏览器用当时已知的记录运行模型。</p></div><div class="tag">历史回放　/　本机推理</div></div>
+<div class="control">
+<label>目标日期<select id="day"></select></label><label>目标开始时间<select id="slot"></select></label>
+<label>预测窗口<select id="step"><option value="1">发布后 0–30 分钟</option><option value="2">发布后 30–60 分钟</option></select></label>
+<label>预警方法<select id="method"></select></label>
+<div class="grow"></div><button id="back">上一步</button><button id="next">下一步</button><button id="play">自动推进</button><button class="primary" id="run">重新推理</button>
+</div>
+<div class="two">
+<div class="panel">
+<div class="between"><h2>区域预警分布</h2><b id="totals"></b></div>
+<div class="legend"><span><i class="dot" style="background:#df6446"></i>预警</span><span><i class="dot" style="background:#268989"></i>未预警</span><span><i class="dot" style="background:#d3dfe1"></i>未建模</span></div>
+<div class="mapbox"><svg id="map" aria-label="预警区域地图"></svg><p id="hover"></p><button id="zoom">查看全域</button></div>
+<div class="between"><h3>优先关注的区域</h3><span class="sub" id="rankTitle"></span></div><div class="rank" id="rank"></div>
+</div>
+<div class="panel">
+<div class="between"><div><div class="eyebrow" id="area"></div><h2 id="window"></h2></div><select id="zone" aria-label="研究分区"></select></div>
+<p id="status"></p>
+<div class="cards"><div><span>预测上车量 · 单</span><strong id="pick"></strong></div><div><span>预测平均等待 · 分钟</span><strong id="wait"></strong></div><div id="badge"><span id="alarmLabel">预警判断</span><strong id="alarm"></strong></div></div>
+<div class="between"><b id="basis"></b><span class="sub" id="threshold"></span></div><p id="explain" class="sub"></p>
+<div class="separator"></div>
+<div class="between"><h3>等待变化 · 分钟</h3><div class="legend"><span style="color:#157a81">● 此前已上车</span><span style="color:#c05031">● 预测</span><span>○ 核验值　┄ 本区标准</span></div></div>
+<svg id="chart" viewBox="0 0 610 167" aria-label="历史已上车平均等待和目标请求时段预测"></svg>
+<small>左侧为发布前 6 小时按上车时段统计的等待。右侧为目标请求时段的平均等待预测，两个统计时点不同。</small>
+<div class="between" style="margin-top:14px"><button class="primary" id="reveal">揭晓实际结果</button><small id="latency"></small></div>
+<div id="outcome" class="verify" hidden aria-live="polite"></div>
+<div class="examples"><small>事后选例：</small><button id="restart">回到开场案例</button><button data-case="hit">新发命中</button><button data-case="miss">新发漏报</button><button data-case="false">误报</button><button data-case="split">两种分类意见不同</button></div>
+</div></div>
+<div class="panel" style="margin-top:16px"><div class="between"><h2>所选区域 · 逐时段复盘</h2><button id="showDay">展开当天预测与实际曲线</button></div><p class="sub">仅用于事后分析，切换日期、时刻或方法会收起真实结果。缺少有效等待记录的时段不按正常处理。</p><div id="dayView" hidden><div class="legend"><span style="color:#137b7b">━ 实际等待</span><span style="color:#ce562d">━ 预测等待</span><span>┄ 本区标准　● 发出预警　单位：分钟</span></div><svg id="daily" viewBox="0 0 1100 210" style="width:100%"></svg><p id="summary"></p></div></div>
+</section>
+<section id="study" hidden>
+<div class="intro between"><div><h1>历史等待信息，能帮我们识别新发生的长等待吗？</h1><p class="sub">6 月 26–30 日主实验 · 9 月 8–30 日跨月复验 · 两个窗口预测相同的目标时段，分别在时段开始时和开始前 30 分钟发布。</p></div><select id="studyStep"><option value="1">发布后 0–30 分钟</option><option value="2">发布后 30–60 分钟</option></select></div>
+<div class="stack">
+<div class="two"><div class="panel"><h2>流量分类与完整分类</h2><p class="sub">两个分类器的差别：是否加入历史已上车乘客的等待信息。</p><div id="bars"></div><p id="finding" class="note"></p></div>
+<div class="panel"><h2>异常刚开始，还是已经持续？</h2><p class="sub">用真实记录事后分组，不把上一个请求时段的最终等待输入模型。</p><div id="onset"></div><p class="sub">新发：上一时段正常、本时段长等待；持续：连续两个时段都长等待。上一时段缺失时不分组。表内为命中数 / 实际数。</p></div></div>
+<div class="panel" id="transferPanel" hidden><h2>把 6 月模型原样放到 9 月，结论还成立吗？</h2><p class="sub">9 月 8–30 日 · 前 7 天提供历史输入，月底最后 2 小时不评价。固定 6 月选出的 20 区、模型、区域标准和预警门槛，不用 9 月数据调参。两个月分开核验。</p><div id="cross"></div><p class="note" id="crossNote"></p><p id="crossMae" class="sub"></p></div>
+<div class="panel"><div class="between"><h2>6 月 · 同样多的关注名额，哪种方法找得更准？</h2><select id="budget"><option value="1">每次关注 1 区</option><option value="3" selected>每次关注 3 区</option><option value="5">每次关注 5 区</option></select></div><p class="sub">模拟值班人员的有限精力。每个时段从 20 区选分数最高的 K 区，不按原告警门槛筛选。先排序再核验，缺标签单列，不补位。</p><div id="ranking"></div><p id="rankNote" class="note"></p></div>
+<div class="panel"><h2>6 月 · 四种方法：多发现了多少，也多报错了多少？</h2><div id="warnings"></div><p class="sub">分数达到相应门槛即告警。前两行为分钟差，后两行为模型概率分数。精确率看报警中有多少报对，召回率看实际异常中有多少被发现。AP 衡量不同门槛下的排序表现。</p></div>
+<div class="panel"><h2>6 月预测误差 · 在相同有效时段上比较</h2><div id="errors"></div><p class="sub">MAE 是平均绝对误差，越低越好。历史同期按区域、星期和时段统计，缺失时回退至训练均值。最近等待取上一已结束上车时段。</p></div>
+<div class="panel"><h2>6 月逐日核验 · 分类预警 F1</h2><div id="days"></div><small>仅有五个测试日，6 月 30 日只评价至 22:00 前。按天展示波动，跨月表现另见 9 月复验。</small></div>
+</div></section>
+<section id="about" hidden><div class="intro"><h1>从一条行程到一次告警</h1></div>
+<div class="panel narrative"><h3>1　预测什么？</h3><p id="source"></p><p>上车量按上车时刻统计。等待为请求到上车的分钟数，按请求时刻归组，仅保留 0–120 分钟，且每个区域时段至少有 5 条有效记录才计算实际平均等待。未完成的请求不可见，不能把等待直接当作缺车量。</p>
+<h3>2　哪些信息在当时可用？</h3><p>例如 12:00 发布时，能看到 11:30–12:00 已上车行程的等待，但不能使用刚发出请求、还没上车的乘客最终等了多久。按上车和下车事件时间模拟数据到达，不模拟平台报送延迟。</p><p>特征包含区域、星期、时段，发布前最近三个已结束时段、前一天和上周同期的上车和到达量。完整模型额外使用这些时段按上车时间统计的等待。</p>
+<h3>3　怎么选择标准？</h3><p>每区训练期有效平均等待的第 90 百分位是实际长等待标准。历史均值与回归方法用“估计等待 − 本区标准”作分数；两个分类器直接给出长等待分数。四种门槛各自在验证期选择 F1 最高值，测试时不调整。</p>
+<h3>4　怎样切分和核验？</h3><p>6 月 1–20 日训练，21–25 日验证，26–30 日测试。为容纳最长 2 小时等待及较远窗口的提前发布，训练和验证各留出最后 5 个时段；为避免缺少次月上车记录，两个任务的测试统一去掉月底最后 4 个时段。非评价时段已经发生的事件仍可作为历史输入。</p>
+<h3>5　系统怎样运行？</h3><p>页面在浏览器中遍历已训练的 XGBoost 决策树，按所选发布时间读取历史统计，不依赖服务器。点击核验后才展示目标实际结果，属于事后复盘；它不是纽约实时订单服务。网页的分区颜色表示所选方法的预警，而不是历史阈值高低。</p>
+<h3>6　9 月怎么复验？</h3><p>沿用 6 月训练的模型和告警标准，读取同一批区域在 9 月发布时刻之前的历史记录作为输入。9 月只作跨月离线复验，不参与训练或选参，也不与 6 月合并计分。两个月都只研究已记录的行程，不能代表全部叫车请求。</p>
+</div></section>
+<footer>纽约市 TLC · 高容量网约车行程　|　2025 年 6 月与 9 月 · 课程实验　|　<a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener">官方数据与分区边界</a>　|　不接入实时订单</footer>
+</main><script>
+const data=__DATA__;
+__ENGINE__
+const el=id=>document.getElementById(id);
+const put=(id,value)=>el(id).textContent=value;
+const fmt=(num,digits=2)=>num==null?'—':num.toFixed(digits);
+const pct=num=>fmt(100*num,1)+'%';
+const pad=value=>String(value).padStart(2,'0');
+const clock=tick=>pad(Math.floor(tick%48/2))+':'+(tick%2?'30':'00');
+const stamp=tick=>'6/'+(Math.floor(tick/48)+1)+' '+clock(tick);
+const methods={historical:'历史同期',reg:'回归转告警',flow:'流量分类',full:'完整分类'};
+const ids=Object.keys(data.zones);
+let zone=ids.includes('37')?'37':ids[0], tick=1227, step=1, method='full', playing=null, results={}, reveal=false, wide=false;
+function option(id,key,label){el(id).add(new Option(label,key))}
+for(const id of ids) option('zone',id,id+' · '+data.zones[id].name);
+for(let day=26;day<=30;day++) option('day',day,'6 月 '+day+' 日');
+for(let slot=0;slot<48;slot++) option('slot',slot,clock(slot));
+for(const [key,name] of Object.entries(methods))option('method',key,name);
+function mapInit(){
+ for(const [id,parts] of Object.entries(data.map)){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',parts.map(part=>'M'+part.map(point=>point.join(',')).join('L')+'Z').join(''));
+  path.id='z'+id;
+  if(data.zones[id]){
+   path.dataset.active=id;
+   path.onmouseenter=()=>put('hover',id+' · '+data.zones[id].name+'　预测 '+fmt(results[id].wait)+' 分钟');
+   path.onmouseleave=()=>put('hover',wide?'20 个建模区 · 局部全景':'当前区域及周边 · 可点击选区');
+   path.onclick=()=>{stop();zone=id;render()};
+  }
+  el('map').append(path);
+ }
+}
+function drawMap(){
+ for(const id of ids){
+  const area=el('z'+id);
+  area.style.fill=results[id].alarms[method]?'#df6446':'#268989';
+  area.classList.toggle('chosen',id===zone);
+ }
+ const bounds=el('z'+zone).getBBox();
+ const width=Math.max(13800,Math.max(bounds.width,bounds.height)*1.24);
+ const outer=ids.map(id=>el('z'+id).getBBox());
+ const left=Math.min(...outer.map(box=>box.x)),top=Math.min(...outer.map(box=>box.y));
+ const right=Math.max(...outer.map(box=>box.x+box.width)),bottom=Math.max(...outer.map(box=>box.y+box.height));
+ el('map').setAttribute('viewBox',wide?[left-1200,top-1200,right-left+2400,bottom-top+2400].join(' '):[bounds.x+bounds.width/2-width/2,bounds.y+bounds.height/2-width/2,width,width].join(' '));
+ el('map').append(el('z'+zone));
+ put('hover',wide?'20 个建模区 · 局部全景':'当前区域及周边 · 可点击选区');
+ put('zoom',wide?'聚焦所选区':'查看全域');
+}
+function svgLine(values,loc,level,color){
+ let trace='',last=false;
+ values.forEach((value,pos)=>{if(value==null){last=false;return}trace+=(last?' L':' M')+loc(pos)+' '+level(value);last=true});
+ return '<path d="'+trace+'" stroke="'+color+'" fill="none" stroke-width="2.4"/>';
+}
+function plot(node,values,predicted,labels,alerts=[]){
+ const whole=node==='daily',width=whole?1100:610,height=whole?175:132;
+ const tau=data.zones[zone].tau,top=Math.ceil(Math.max(tau,...values,...predicted)*1.16);
+ const loc=pos=>38+pos*(width-83)/(values.length-1),level=value=>height-(height-14)*value/top;
+ let html='<g fill="#4a6672" font-size="12">';
+ for(const value of [0,top/2,top])html+='<path stroke="#e0e8eb" d="M35 '+level(value)+'H'+(width-20)+'"/><text x="5" y="'+(level(value)+4)+'">'+value+'</text>';
+ html+='<path stroke="#8c9ca2" stroke-dasharray="5 4" d="M35 '+level(tau)+' H'+(width-20)+'"/>';
+ html+=svgLine(values,loc,level,'#147b80')+svgLine(predicted,loc,level,'#cf5932');
+ if(!whole){
+  const pos=loc(values.length-1),target=level(predicted.at(-1));
+  html+='<circle cx="'+pos+'" cy="'+target+'" r="5" fill="#cf5932"/>';
+  if(reveal&&values.at(-1)!=null)html+='<circle cx="'+pos+'" cy="'+level(values.at(-1))+'" r="7" stroke="#102e40" stroke-width="2" fill="none"/>';
+ }
+ alerts.forEach((flag,pos)=>{if(flag)html+='<circle cx="'+loc(pos)+'" cy="8" r="4" fill="#bc4022"/>'});
+ for(const [pos,label] of labels)html+='<text x="'+loc(pos)+'" y="'+(height+23)+'" text-anchor="middle">'+label+'</text>';
+ el(node).innerHTML=html+'</g>';
+}
+function history(){
+ const row=results[zone],area=data.zones[zone],recent=area.history.slice(row.issued-12,row.issued).map(entry=>entry[2]);
+ const values=[...recent,...Array(step).fill(null),reveal?area.actual[tick-1200][1]:null];
+ plot('chart',values,[...Array(values.length-1).fill(null),row.wait],[[0,clock(row.issued-12)],[5,clock(row.issued-7)],[11,clock(row.issued-1)],[values.length-1,'目标']]);
+}
+function dayView(){
+ const area=data.zones[zone],start=tick-tick%48,stamps=Array.from({length:Math.min(48,1436-start)},(_,pos)=>start+pos);
+ const samples=stamps.map(time=>forecast(data,zone,time,step));
+ const flags=samples.map(item=>item.alarms[method]),truth=stamps.map(time=>area.actual[time-1200][1]);
+ plot('daily',truth,samples.map(item=>item.wait),stamps.flatMap((time,pos)=>pos%6===0?[[pos,clock(time)]]:[]),flags);
+ const count=fn=>truth.filter((value,pos)=>value!=null&&fn(value>=area.tau,flags[pos])).length;
+ put('summary','有效 '+count(()=>true)+' 个时段 · 命中 '+count((actual,alarm)=>actual&&alarm)+' · 误报 '+count((actual,alarm)=>!actual&&alarm)+' · 漏报 '+count((actual,alarm)=>actual&&!alarm)+(start===1392?' · 6 月 30 日仅评价至 22:00 前':''));
+}
+function verify(){
+ const area=data.zones[zone],row=results[zone],actual=area.actual[tick-1200],wait=actual[1],alarm=row.alarms[method],truth=wait>=area.tau;
+ const prev=tick===1200?area.prev:area.actual[tick-1201][1];
+ const phase=truth&&wait!=null&&prev!=null?(prev>=area.tau?' · 异常持续':' · 异常新发'):'';
+ const result=wait==null?'有效记录不足，等待不评价':alarm?(truth?'命中':'误报'):(truth?'漏报':'正确未报');
+ el('outcome').className='verify '+(wait==null?'':alarm===truth?'safe':'alert');
+ el('outcome').innerHTML='<b>'+result+phase+'</b><p>实际上车 '+actual[0]+' 单 · 实际平均等待 '+fmt(wait)+' 分钟 · 有效等待记录 '+actual[2]+' 条</p><p>上车量绝对误差 '+fmt(Math.abs(row.pickup-actual[0]))+' 单'+(wait==null?'':' · 等待绝对误差 '+fmt(Math.abs(row.wait-wait))+' 分钟')+'</p>';
+ const comparison=Object.entries(methods).map(([name,label])=>label+'：'+(row.alarms[name]?'报':'不报')).join('　');
+ el('outcome').innerHTML+='<p>'+comparison+'</p>';
+ el('outcome').hidden=false;reveal=true;history();
+}
+function render(){
+ reveal=false;el('outcome').hidden=true;el('dayView').hidden=true;put('showDay','展开当天预测与实际曲线');
+ el('day').value=Math.floor(tick/48)+1;el('slot').value=tick%48;
+ for(const entry of el('slot').options) entry.disabled=el('day').value==='30'&&Number(entry.value)>=44;
+ el('step').value=step;el('zone').value=zone;el('method').value=method;
+ el('back').disabled=tick===1200;el('next').disabled=tick===1435;el('play').disabled=tick===1435;
+ const begin=performance.now();
+ results=Object.fromEntries(ids.map(id=>[id,forecast(data,id,tick,step)]));
+ put('latency','20 区本次推理 '+fmt(performance.now()-begin,1)+' ms · 不含绘图');
+ const row=results[zone],area=data.zones[zone],classifier=method==='flow'||method==='full',flag=row.alarms[method];
+ const rule=data.scores.find(entry=>entry.method===method&&entry.horizon===30*step);
+ put('area',area.borough+'　/　'+methods[method]);put('window',stamp(tick)+'–'+clock(tick+1));
+ put('status',stamp(row.issued)+' 发布 · 历史输入截至 '+clock(row.issued)+' 之前');
+ put('pick',fmt(row.pickup,1));put('wait',fmt(row.wait));put('alarm',flag?'预警':'未预警');
+ el('badge').className=flag?'alert':'safe';
+ put('basis',(classifier?'分类分数 ':'等待差值 ')+fmt(row.scores[method],3)+(flag?' ≥ ':' < ')+fmt(rule.threshold,3));
+ put('threshold','本区长等待标准 '+fmt(area.tau)+' 分钟');
+ put('explain',classifier?'分类器直接判断是否长等待。预测分钟数来自独立回归模型，不直接决定分类告警。':(method==='reg'?'模型预测等待':'历史同期等待')+' '+fmt(method==='reg'?row.wait:area.base[tick-1200][1])+' 分钟，减去本区标准后与验证期选出的门槛比较。');
+ put('totals',ids.filter(id=>results[id].alarms[method]).length+' / 20 区预警');
+ put('rankTitle',classifier?'按分类分数排序':'按等待差值排序');
+ el('rank').replaceChildren();
+ for(const id of [...ids].sort((first,second)=>results[second].scores[method]-results[first].scores[method]).slice(0,4)){
+  const item=results[id],button=document.createElement('button');
+  button.innerHTML='<span class="name">'+id+' · '+data.zones[id].name+'</span><span>'+fmt(item.scores[method],3)+'</span><b class="'+(item.alarms[method]?'hot':'')+'">'+(item.alarms[method]?'预警':'未预警')+'</b>';
+  button.onclick=()=>{stop();zone=id;render()};el('rank').append(button);
+ }
+ drawMap();history();
+}
+function stop(){clearInterval(playing);playing=null;put('play','自动推进')}
+function advance(amount){tick=Math.max(1200,Math.min(1435,tick+amount));if(tick===1435)stop();render()}
+function example(kind){
+ stop();
+ for(let time=1200;time<1436;time++){
+  for(const id of ids){
+   const area=data.zones[id],actual=area.actual[time-1200][1],prev=time===1200?area.prev:area.actual[time-1201][1];
+   if(actual==null) continue;
+   const start=actual>=area.tau&&prev!=null&&prev<area.tau;
+   if((kind==='hit'||kind==='miss')&&!start)continue;
+   const outcome=forecast(data,id,time,step).alarms;
+   if((kind==='hit'&&outcome[method])||(kind==='miss'&&!outcome[method])||(kind==='false'&&outcome[method]&&actual<area.tau)||(kind==='split'&&outcome.flow!==outcome.full)){
+    zone=id;tick=time;render();verify();return;
+   }
+  }
+ }
+ put('status','当前方法和窗口没有该类样本');
+}
+function table(container,headers,rows){
+ el(container).innerHTML='<div class="scroller"><table><thead><tr>'+headers.map(name=>'<th>'+name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function study(){
+ const horizon=Number(el('studyStep').value)*30;
+ const scores=data.scores.filter(item=>item.horizon===horizon),flow=scores[2],full=scores[3];
+ el('bars').innerHTML=[flow,full].map(row=>'<div class="compare"><span>'+methods[row.method]+' F1</span><div class="bar"><div style="width:'+100*row.f1+'%"></div></div><b>'+fmt(row.f1,3)+'</b></div>').join('');
+ const delta=value=>value>0?'+'+value:String(value);
+ put('finding','完整分类相对流量分类：命中 '+delta(full.tp-flow.tp)+'，其中新发 '+delta(full.start_hits-flow.start_hits)+'、持续 '+delta(full.ongoing_hits-flow.ongoing_hits)+'；误报 '+delta(full.fp-flow.fp)+'。两者各自选择门槛，需结合相同关注名额的结果看。');
+ const phase=(row,key)=>row[key+'_hits']+' / '+row[key+'_n']+'（'+pct(row[key+'_hits']/row[key+'_n'])+'）';
+ table('onset',['方法','新发命中','持续命中'],scores.map(row=>[methods[row.method],phase(row,'start'),phase(row,'ongoing')]));
+ if(data.transfer){
+  el('transferPanel').hidden=false;
+  const external=data.transfer.scores.filter(item=>item.horizon===horizon);
+  table('cross',['方法','6 月 F1','9 月 F1','9 月命中','9 月误报','9 月新发命中','9 月持续命中'],external.map(row=>[methods[row.method],fmt(scores.find(item=>item.method===row.method).f1,3),fmt(row.f1,3),row.tp,row.fp,phase(row,'start'),phase(row,'ongoing')]));
+  const [base,regression,volume,complete]=external;
+  put('crossNote','9 月共 '+base.n.toLocaleString('zh-CN')+' 个有效区域时段。完整分类相对流量分类：命中 '+delta(complete.tp-volume.tp)+'，其中新发 '+delta(complete.start_hits-volume.start_hits)+'、持续 '+delta(complete.ongoing_hits-volume.ongoing_hits)+'；误报 '+delta(complete.fp-volume.fp)+'。回归转告警的整体 F1 最高，但不一定最擅长识别新发。');
+  const [pickup,wait]=data.transfer.regression.filter(row=>row.horizon===horizon);
+  put('crossMae','9 月预测误差（MAE）：上车量 '+fmt(pickup.model,2)+' 单，平均等待 '+fmt(wait.model,3)+' 分钟；同一样本上，最近值法为 '+fmt(pickup.recent,2)+' 单和 '+fmt(wait.recent,3)+' 分钟。');
+ }
+ const budget=Number(el('budget').value);
+ const ranking=data.ranking.filter(row=>row.horizon===horizon&&row.budget===budget);
+ table('ranking',['按分数排序','总关注次数','待核验数','命中长等待','其中新发','新发覆盖率'],ranking.map(row=>[methods[row.method],row.selected,row.unknown,row.hits,row.starts,pct(row.starts/row.actual_starts)]));
+ put('rankNote','每个时段只看前 '+budget+' 区：与流量分类相比，完整分类长等待命中变化为 '+delta(ranking[3].hits-ranking[2].hits)+'，新发时段数变化为 '+delta(ranking[3].starts-ranking[2].starts)+'。这是排序实验，不代表调度后实际节省的时间。');
+ table('warnings',['方法','门槛','命中','误报','漏报','精确率','召回率','F1','AP'],scores.map(row=>[methods[row.method],fmt(row.threshold),row.tp,row.fp,row.fn,pct(row.precision),pct(row.recall),fmt(row.f1,3),fmt(row.ap,3)]));
+ const regression=data.regression.filter(row=>row.horizon===horizon);
+ table('errors',['目标','共同样本','历史同期','最近值','上周同期','XGBoost'],['pickup','wait'].map(field=>{
+ const rows=regression.filter(row=>row.target===field);return [field==='pickup'?'上车量（单）':'等待（分钟）',rows[0].n,...rows.map(row=>fmt(row.mae,3))]}));
+ table('days',['方法','6/26','6/27','6/28','6/29','6/30'],['flow','full'].map(name=>[methods[name],...data.daily.filter(row=>row.horizon===horizon&&row.method===name).map(row=>fmt(row.f1,3))]));
+}
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
+ stop();for(const section of ['live','study','about'])el(section).hidden=button.dataset.tab!==section;
+ for(const tab of document.querySelectorAll('[data-tab]'))tab.classList.toggle('on',tab===button);
+ if(button.dataset.tab==='study'){el('studyStep').value=step;study()}
+};
+for(const button of document.querySelectorAll('[data-case]'))button.onclick=()=>example(button.dataset.case);
+el('restart').onclick=()=>{stop();zone='37';tick=1227;step=1;method='full';wide=false;render()};
+el('studyStep').onchange=study;
+el('budget').onchange=study;
+for(const name of ['slot','day','step','zone','method'])el(name).onchange=()=>{
+ stop();zone=el('zone').value;step=Number(el('step').value);method=el('method').value;
+ tick=Math.min(1435,(Number(el('day').value)-1)*48+Number(el('slot').value));render();
+};
+el('run').onclick=()=>{stop();render()};el('next').onclick=()=>{stop();advance(1)};el('back').onclick=()=>{stop();advance(-1)};
+el('play').onclick=()=>{if(playing){stop();return}put('play','暂停推进');playing=setInterval(()=>advance(1),2500)};
+el('zoom').onclick=()=>{wide=!wide;drawMap()};
+el('reveal').onclick=()=>{stop();verify()};
+el('showDay').onclick=()=>{stop();el('dayView').hidden=!el('dayView').hidden;if(!el('dayView').hidden)dayView();put('showDay',el('dayView').hidden?'展开当天预测与实际曲线':'收起当天复盘')};
+put('source','纽约 TLC 高容量网约车文件共 '+data.source.rows.toLocaleString('zh-CN')+' 条行程。按训练阶段上车量选 20 区。对各区每个 30 分钟时段分别预测上车量与平均等待，并对长等待发出预警。');
+mapInit();render();study();
+</script></body></html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纽约网约车长等待预警 · 在线推理 Demo（离线演示）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1118;color:#e6ecf2;font:14px/1.45 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#viewport{position:absolute;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;background:#0f1822;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+/* step header */
+#head{position:absolute;left:36px;right:36px;top:24px;height:78px}
+#kicker{font-size:13px;letter-spacing:.12em;color:#e5484d;font-weight:700}
+#title{font-size:28px;font-weight:700;margin-top:4px}
+#question{font-size:15px;color:#9fb0c0;margin-top:2px}
+/* app area */
+#app{position:absolute;left:36px;right:36px;top:118px;bottom:26px;display:grid;grid-template-columns:720px 1fr;gap:20px}
+.panel{background:#15212d;border:1px solid #223242;border-radius:12px}
+#mapBox{position:relative;overflow:hidden}
+#map{position:absolute;inset:10px 12px;width:calc(100% - 24px);height:calc(100% - 20px);display:block}
+#map path{stroke:#0f1822;stroke-width:.6;cursor:pointer;transition:fill .25s}
+#map path.out{fill:#1a2632;cursor:default}
+#map path.sel{stroke:#fff;stroke-width:2}
+#legend{position:absolute;left:18px;bottom:14px;display:flex;gap:12px;font-size:12px;color:#9fb0c0;background:rgba(15,24,34,.85);padding:6px 10px;border-radius:8px}
+#legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#clockTag{position:absolute;right:16px;top:14px;text-align:right;background:rgba(15,24,34,.85);padding:6px 10px;border-radius:8px}
+#clockTag b{font-size:20px;display:block}
+#clockTag span{font-size:12px;color:#9fb0c0}
+#side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctrl{padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctrl .lab{font-size:12px;color:#9fb0c0;margin-right:2px}
+.seg{display:inline-flex;border:1px solid #2c3e50;border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 11px;font-size:13px;color:#c9d4de}
+.seg button[aria-pressed=true]{background:#e5484d;color:#fff}
+.btn{background:#22313f;border:1px solid #2f4254;border-radius:8px;padding:6px 12px;font-size:13px}
+.btn.main{background:#e5484d;border-color:#e5484d;color:#fff;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=range]{accent-color:#e5484d;width:170px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{padding:10px 12px}
+.kpi small{display:block;color:#9fb0c0;font-size:12px}
+.kpi b{display:block;font-size:24px;margin-top:2px}
+.kpi em{font-style:normal;font-size:12px;color:#7d8fa0}
+#info{padding:14px 16px;flex:1;min-height:0;overflow:hidden}
+#info h4{margin:0 0 6px;font-size:15px}
+#info p{margin:0 0 8px;color:#c3cfda}
+.note{font-size:12px;color:#7d8fa0}
+.hl{color:#ff7a7e;font-weight:700}
+.bars .row{display:grid;grid-template-columns:64px 1fr 52px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bars .nm{font-size:12px;color:#9fb0c0;margin-top:6px}
+.bars .t{height:12px;background:#22313f;border-radius:6px;overflow:hidden}
+.bars .f{height:100%;background:#e5484d;border-radius:6px;transition:width .3s}
+svg.chart{width:100%;display:block}
+table.m{width:100%;border-collapse:collapse;font-size:13px}
+table.m th{color:#9fb0c0;font-weight:400;text-align:left;border-bottom:1px solid #2c3e50;padding:6px 6px}
+table.m td{padding:7px 6px;border-bottom:1px solid #1f2d3a}
+table.m td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* cover */
+#cover{position:absolute;inset:0;padding:86px 90px;background:radial-gradient(1200px 600px at 85% 20%,rgba(229,72,77,.18),transparent),#0f1822;display:none}
+#cover h1{font-size:44px;margin:18px 0 10px;line-height:1.25}
+#cover p.sub{font-size:19px;color:#9fb0c0;margin:0 0 34px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px}
+.chip{border:1px solid #2c3e50;border-radius:12px;padding:16px 18px;background:#15212d}
+.chip b{display:block;font-size:17px;margin-bottom:4px}
+.chip span{color:#9fb0c0}
+#cover .start{margin-top:40px;color:#9fb0c0}
+#cover kbd,.keys kbd{background:#22313f;border:1px solid #33475a;border-radius:5px;padding:1px 7px;font:12px monospace;color:#e6ecf2}
+/* bottom bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:64px;background:#0b1118;border-top:1px solid #1c2733;display:flex;align-items:center;gap:14px;padding:0 18px}
+#track{position:absolute;left:0;right:0;top:0;height:3px;background:#1c2733}#fill{height:100%;background:#e5484d;transition:width .3s}
+#bar .nav{display:flex;align-items:center;gap:8px}
+#counter{min-width:52px;text-align:center;color:#9fb0c0;font-variant-numeric:tabular-nums}
+#steps{display:flex;gap:6px;flex:1;justify-content:center}
+#steps button{background:transparent;border:1px solid #233140;border-radius:20px;padding:6px 12px;font-size:13px;color:#9fb0c0}
+#steps .grp{align-self:center;font-size:12px;color:#6f8394;margin:0 2px 0 10px}
+#steps button small{color:#e5484d;margin-right:5px;font-weight:700}
+#steps button[aria-current=step]{background:#e5484d;border-color:#e5484d;color:#fff}
+#steps button[aria-current=step] small{color:#fff}
+.tip{position:fixed;pointer-events:none;background:#0b1118;border:1px solid #33475a;border-radius:8px;padding:7px 10px;font-size:12px;display:none;z-index:9;max-width:260px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <section id="cover">
+    <div style="font-size:14px;letter-spacing:.14em;color:#e5484d;font-weight:700">智慧城市与位置服务 · 课程设计 · Demo 演示</div>
+    <h1>纽约网约车：下一个半小时，<br>哪里会等得久？</h1>
+    <p class="sub">235 个分区 · 每个预测窗口 30 分钟 · 离线展示预先计算的模型结果</p>
+    <div class="chips">
+      <div class="chip"><b>① 历史预测回放</b><span>选一个发布时刻，模型只用此前已结束的数据，预测每区订单量、等待与长等待风险。</span></div>
+      <div class="chip"><b>② 推进与揭晓</b><span>时钟每次前进 30 分钟，切换预测结果；揭晓实际值，核对命中、误报、漏报。</span></div>
+      <div class="chip"><b>③ 天气情景</b><span>天气驱动模型：同一时刻换成晴、小雨、大雨，看预警区域如何变化。</span></div>
+    </div>
+    <p class="start">按 <kbd>→</kbd> 或点击“下一步”开始 · <kbd>1</kbd>–<kbd>6</kbd> 跳转 · <kbd>F</kbd> 全屏</p>
+  </section>
+  <header id="head"><div id="kicker"></div><div id="title"></div><div id="question"></div></header>
+  <div id="app">
+    <div class="panel" id="mapBox">
+      <svg id="map" viewBox="__VB__" role="img" aria-label="纽约分区地图"></svg>
+      <div id="clockTag"><b id="clockMain"></b><span id="clockSub"></span></div>
+      <div id="legend"></div>
+      <div id="mchart" style="display:none;position:absolute;inset:0;padding:22px 26px"></div>
+    </div>
+    <div id="side">
+      <div class="panel ctrl" id="ctrl"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel" id="info"></div>
+    </div>
+  </div>
+</div></div>
+<nav id="bar">
+  <div id="track"><div id="fill"></div></div>
+  <div class="nav"><button class="btn" id="prev">← 上一步</button><span id="counter"></span><button class="btn main" id="next">下一步 →</button></div>
+  <div id="steps"></div>
+  <button class="btn" id="reset" title="重置当前步骤（R）">重置</button>
+  <button class="btn" id="full" title="全屏（F）">全屏</button>
+</nav>
+<div class="tip" id="tip"></div>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id);
+const Z=DATA.zones.length, ZI={}; DATA.zones.forEach((z,i)=>ZI[z.id]=i);
+const R=DATA.replay, L=DATA.live, N=R.issues;
+const C={alert:'#e5484d',hit:'#e5484d',fa:'#f0a33b',miss:'#4c8fd6',ok:'#2c3b49',na:'#1f2b37'};
+const STEPS=[
+ {k:'cover'},
+ {k:'run',  name:'选择时刻', kicker:'历史预测回放 · STEP 1', title:'选一个时刻，查看各区的预测结果', q:'模型只能看到发布时刻之前已结束的上车量，预测下一个半小时每个分区的订单量、等待和长等待风险。'},
+ {k:'step', name:'推进时钟', kicker:'历史预测回放 · STEP 2', title:'时钟前进 30 分钟，哪些区域出现了预警？', q:'点“推进 30 分钟”或“自动播放”：新的已结束时段加入历史，预警区域随之更新。'},
+ {k:'reveal',name:'揭晓实际', kicker:'历史预测回放 · STEP 3', title:'揭晓实际值：预警对不对？', q:'预测与实际结果分开保存。揭晓后按命中、误报、漏报给分区着色。'},
+ {k:'zone', name:'区域详情', kicker:'历史预测回放 · STEP 4', title:'点开一个分区，看它这一天的预测', q:'点击地图上任意分区：实线为实际等待，虚线为提前预测，红色区间为发出预警的时段。'},
+ {k:'live', name:'天气情景', kicker:'天气情景 · STEP 5', title:'同一时刻，换一种天气会怎样？', q:'天气模型用时段、星期和天气预测；在线版会读取实时天气，这里预先计算了三种 7 月典型天气。'},
+ {k:'metrics',name:'指标与边界', kicker:'效果与边界 · STEP 6', title:'模型有多准？能说到哪一步？', q:'三套模型口径不同，分别报告，不直接比较。'}
+];
+const DEF={issue:__DEFISSUE__,h:1};
+const st={step:0,h:1,issue:DEF.issue,rev:false,zone:null,scen:2,day:0,slot:6,play:null};
+// ---------- decode
+async function dec(b64,T){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const buf=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return new T(buf);}
+const A={};
+// ---------- helpers
+const pad=n=>String(n).padStart(2,'0');
+const T0=Date.UTC(2025,6,21);
+function tlabel(idx){const d=new Date(T0+idx*1800000);return `${d.getUTCMonth()+1}月${d.getUTCDate()}日 ${['周日','周一','周二','周三','周四','周五','周六'][d.getUTCDay()]} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;}
+function hm(idx){const d=new Date(T0+idx*1800000);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());}
+const tau=j=>DATA.zones[j].tau;
+function pred(j,i=st.issue,h=st.h){const k=i*Z+j;return{p:A['p'+h][k]/10,w:A['w'+h][k]/100,r:A['r'+h][k],alert:A['r'+h][k]>=R.thr[h]};}
+function act(j,i=st.issue,h=st.h){const t=i+h-1;if(t>=N)return null;const k=t*Z+j;const w=A.aw[k];return{p:A.ap[k],w:w<0?null:w/100};}
+function status(j){const p=pred(j);if(!st.rev)return p.alert?'alert':'ok';const a=act(j);if(!a||a.w==null)return 'na';const lab=a.w>=tau(j);return p.alert&&lab?'hit':p.alert?'fa':lab?'miss':'ok';}
+function lv(j){const idx=((st.scen*2+st.day)*48+st.slot)*Z+j,h=st.h;const r=A['lr'+h][idx],t=L.tau[j];return{p:A['lp'+h][idx]/10,w:A['lw'+h][idx]/100,r,alert:t!=null&&r>=L.thr[h]};}
+// ---------- map
+const paths={};
+function buildMap(){const svg=$('map'),ns='http://www.w3.org/2000/svg';for(const m of DATA.map){const p=document.createElementNS(ns,'path');p.setAttribute('d',m.d);svg.appendChild(p);if(ZI[m.id]==null){p.setAttribute('class','out');continue;}paths[m.id]=p;
+ p.addEventListener('click',()=>{st.zone=m.id;if(STEPS[st.step].k!=='zone'&&STEPS[st.step].k!=='live'){go(4);}else render();});
+ p.addEventListener('mousemove',e=>tip(e,m.id));p.addEventListener('mouseleave',()=>$('tip').style.display='none');}}
+function tip(e,id){const j=ZI[id],z=DATA.zones[j],t=$('tip');let s=`<b>${z.n}</b> · ${z.b}<br>`;
+ if(STEPS[st.step].k==='live'){const v=lv(j);s+=`预测等待 ${v.w.toFixed(1)} 分 · 风险 ${(v.r*100).toFixed(0)}%${v.alert?' · <b style="color:#ff7a7e">预警</b>':''}<br>预测上车 ${v.p.toFixed(0)} 单`;}
+ else{const p=pred(j),a=st.rev?act(j):null;s+=`预测等待 ${p.w.toFixed(1)} 分 · 风险 ${(p.r*100).toFixed(0)}%${p.alert?' · <b style="color:#ff7a7e">预警</b>':''}<br>阈值 τ ${z.tau.toFixed(1)} 分`+(a?`<br>实际等待 ${a.w==null?'—':a.w.toFixed(1)+' 分'} · 实际上车 ${a.p} 单`:'');}
+ t.innerHTML=s;t.style.display='block';t.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';t.style.top=(e.clientY+14)+'px';}
+function paint(){const k=STEPS[st.step].k;
+ if(k==='live'){for(const z of DATA.zones){const j=ZI[z.id],v=lv(j),p=paths[z.id];if(!p)continue;p.style.fill=L.tau[j]==null?C.na:v.alert?C.alert:shade(v.r/L.thr[st.h]);}}
+ else{for(const z of DATA.zones){const p=paths[z.id];if(p)p.style.fill=C[status(ZI[z.id])];}}
+ for(const id in paths)paths[id].classList.toggle('sel',+id===st.zone);if(paths[st.zone])paths[st.zone].parentNode.appendChild(paths[st.zone]);}
+function shade(x){x=Math.max(0,Math.min(1,x));const a=[44,59,73],b=[122,86,64];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*x)).join(',')})`;}
+function legend(items){$('legend').innerHTML=items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');}
+// ---------- controls
+function seg(id,opts,cur,cb){return `<span class="seg" id="${id}">`+opts.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v==cur}">${t}</button>`).join('')+'</span>';}
+function bindSeg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>cb(b.dataset.v));}
+function counts(){let c={alert:0,hit:0,fa:0,miss:0,ok:0,na:0,lab:0,p:0,w:0,ap:0};for(let j=0;j<Z;j++){const p=pred(j);c.p+=p.p;c.w+=p.w;if(p.alert)c.alert++;if(st.rev){const s=status(j);c[s]++;const a=act(j);if(a)c.ap+=a.p;}}return c;}
+function kpis(arr){$('kpis').innerHTML=arr.map(([l,v,e])=>`<div class="panel kpi"><small>${l}</small><b>${v}</b><em>${e||''}</em></div>`).join('');}
+function stopPlay(){if(st.play){clearInterval(st.play);st.play=null;}}
+// ---------- render per step
+function renderReplay(k){
+ const tgt=st.issue+st.h-1;
+ $('clockMain').textContent='发布 '+tlabel(st.issue).slice(0,-6)+' '+hm(st.issue);
+ $('clockSub').textContent=`预测目标：${hm(tgt)}–${hm(tgt+1)}（第 ${st.h} 个半小时）`;
+ let ctrl=`<span class="lab">发布时刻</span><input type="range" id="seek" min="0" max="${N-1}" value="${st.issue}"><span class="lab">步长</span>`+seg('hz',[[1,'30 分钟'],[2,'60 分钟']],st.h);
+ if(k!=='run')ctrl+=`<button class="btn main" id="adv">推进 30 分钟</button><button class="btn" id="auto">${st.play?'暂停':'自动播放'}</button>`;
+ if(k==='reveal'||k==='zone')ctrl+=`<button class="btn" id="rev">${st.rev?'隐藏实际值':'揭晓实际值'}</button>`;
+ $('ctrl').innerHTML=ctrl;
+ $('seek').oninput=e=>{stopPlay();st.issue=+e.target.value;if(st.issue+st.h-1>=N)st.issue=N-st.h;if(k!=='reveal'&&k!=='zone')st.rev=false;render();};
+ bindSeg('hz',v=>{st.h=+v;if(st.issue+st.h-1>=N)st.issue=N-st.h;render();});
+ if($('adv'))$('adv').onclick=()=>{stopPlay();advance();};
+ if($('auto'))$('auto').onclick=()=>{if(st.play)stopPlay();else st.play=setInterval(advance,1300);render();};
+ if($('rev'))$('rev').onclick=()=>{st.rev=!st.rev;render();};
+ const c=counts();
+ if(!st.rev){kpis([['预测上车量（全市）',Math.round(c.p).toLocaleString(),'单 / 目标半小时'],['区域平均预测等待',(c.w/Z).toFixed(2),'分钟'],['发出预警',c.alert+' 区','共 235 区']]);
+  legend([[C.alert,'预警（风险 ≥ 阈值）'],[C.ok,'未预警'],[C.na,'非研究区']]);}
+ else{const pr=c.hit+c.fa?c.hit/(c.hit+c.fa):0,rc=c.hit+c.miss?c.hit/(c.hit+c.miss):0;
+  kpis([['预警正确',c.hit+' 区',`误报 ${c.fa} · 漏报 ${c.miss}`],['本时刻精确率',(pr*100).toFixed(0)+'%','预警中真的长等待'],['本时刻召回率',(rc*100).toFixed(0)+'%','长等待中被提前预警']]);
+  legend([[C.hit,'命中'],[C.fa,'误报'],[C.miss,'漏报'],[C.ok,'正常'],[C.na,'无实际值']]);}
+ if(k==='zone'){zoneInfo();return;}
+ const top=[...Array(Z).keys()].map(j=>[j,pred(j)]).filter(x=>x[1].alert).sort((a,b)=>b[1].r-a[1].r).slice(0,5);
+ let html='';
+ if(k==='run')html=`<h4>它是怎么算的</h4><p>输入：每区过去 1–3 个时段、前一天和上周同时段的上车量，近 3 / 6 时段均值，时段、星期和该区阈值 τ。</p><p>输出：上车量、等待时长和长等待<b>风险分数</b>；风险 ≥ ${R.thr[st.h].toFixed(2)}（在 7 月 15–20 日上选定）即发出预警。</p><h4 style="margin-top:14px">各行政区预警情况</h4><div class="bars">`+boro().map(([b,n,t])=>`<div class="row"><span>${b}</span><span class="t"><span class="f" style="display:block;width:${t?n/t*100:0}%"></span></span><span>${n}/${t}</span></div>`).join('')+'</div>';
+ else if(k==='step')html=`<h4>此刻风险最高的 5 个分区</h4><div class="bars">`+top.map(([j,p])=>`<div class="nm">${DATA.zones[j].n} · ${DATA.zones[j].b}</div><div class="row"><span>风险 ${(p.r*100).toFixed(0)}%</span><span class="t"><span class="f" style="display:block;width:${p.r*100}%"></span></span><span>${p.w.toFixed(1)} 分</span></div>`).join('')+'</div>'+(top.length?'':'<p>此刻没有分区发出预警。</p>');
+ else html=st.rev?`<h4>怎么读</h4><p><span class="hl">红色</span>：提前预警且确实发生长等待；<span style="color:#f0a33b">黄色</span>：预警但没有发生；<span style="color:#7fb0e6">蓝色</span>：没预警但发生了。</p><p>实际全市上车 ${c.ap.toLocaleString()} 单。可继续推进时钟，或拖动时刻比较不同时段。</p><p class="note">7 月 21–31 日整体（第 ${st.h} 个半小时）：F1 ${R.metrics[st.h].f1.toFixed(2)}，精确率 ${R.metrics[st.h].precision.toFixed(2)}，召回率 ${R.metrics[st.h].recall.toFixed(2)}。</p>`:`<h4>预测已发布，实际值尚未揭晓</h4><p>点“揭晓实际值”，读取同一目标时段的真实上车量与等待，与预测对照。</p>`;
+ if(k!=='run')html+=`<p class="note" style="margin-top:10px">按 <kbd style="background:#22313f;border-radius:4px;padding:0 5px">空格</kbd> 推进 30 分钟${k==='reveal'?'，按 V 揭晓':''}。</p>`;
+ $('info').innerHTML=html;}
+const BN={Manhattan:'曼哈顿',Brooklyn:'布鲁克林',Queens:'皇后区',Bronx:'布朗克斯','Staten Island':'史坦顿岛',EWR:'纽瓦克'};
+function boro(){const m={};DATA.zones.forEach((z,j)=>{const b=BN[z.b]||z.b;m[b]=m[b]||[0,0];m[b][1]++;if(pred(j).alert)m[b][0]++;});return Object.entries(m).map(([b,[n,t]])=>[b,n,t]).sort((a,b)=>b[2]-a[2]);}
+function advance(){if(st.issue+st.h>=N){stopPlay();render();return;}st.issue++;render();}
+function zoneInfo(){
+ if(st.zone==null){let best=-1;for(let j=0;j<Z;j++){const p=pred(j);if(p.alert&&(best<0||p.r>pred(best).r))best=j;}st.zone=DATA.zones[Math.max(best,0)].id;paint();}
+ const j=ZI[st.zone],z=DATA.zones[j],h=st.h,day0=Math.floor((st.issue+h-1)/48)*48;
+ const pw=[],aw=[],al=[];for(let s=0;s<48;s++){const t=day0+s,i=t-h+1;if(i<0||t>=N){pw.push(null);aw.push(null);al.push(false);continue;}const p=pred(j,i,h),a=act(j,i,h);pw.push(p.w);aw.push(a?a.w:null);al.push(p.alert);}
+ const W=330,H=150,l=30,r=322,tp=10,bt=128,vs=[...pw,...aw].filter(v=>v!=null).concat([z.tau]),mx=Math.max(...vs)*1.15;
+ const X=s=>l+s*(r-l)/47,Y=v=>bt-v/mx*(bt-tp);
+ let g='';al.forEach((a,s)=>{if(a)g+=`<rect x="${X(s)-3}" y="${tp}" width="6" height="${bt-tp}" fill="rgba(229,72,77,.22)"/>`;});
+ for(let v=0;v<=mx;v+=Math.max(1,Math.round(mx/4)))g+=`<line x1="${l}" x2="${r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#22313f"/><text x="${l-5}" y="${Y(v)+4}" text-anchor="end" font-size="9" fill="#7d8fa0">${v}</text>`;
+ g+=`<line x1="${l}" x2="${r}" y1="${Y(z.tau)}" y2="${Y(z.tau)}" stroke="#e5484d" stroke-dasharray="4 3"/><text x="${r}" y="${Y(z.tau)-3}" text-anchor="end" font-size="9" fill="#ff7a7e">τ ${z.tau.toFixed(1)}</text>`;
+ const line=(a,c,d)=>{let s='',pen=false;a.forEach((v,i)=>{if(v==null){pen=false;return;}s+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;});return`<path d="${s}" fill="none" stroke="${c}" stroke-width="2" ${d?'stroke-dasharray="5 3"':''}/>`;};
+ g+=line(aw,'#7fb0e6')+line(pw,'#f0c27a',1);
+ const cur=(st.issue+h-1)-day0;g+=`<line x1="${X(cur)}" x2="${X(cur)}" y1="${tp}" y2="${bt}" stroke="#fff" stroke-width="1"/>`;
+ for(let s=0;s<48;s+=12)g+=`<text x="${X(s)}" y="${H-6}" font-size="9" fill="#7d8fa0" text-anchor="middle">${pad(s/2)}:00</text>`;
+ const p=pred(j),a=act(j);
+ $('info').innerHTML=`<h4>${z.n} · ${z.b}</h4><p style="margin-bottom:4px">此刻：预测等待 <b>${p.w.toFixed(1)}</b> 分，风险 ${(p.r*100).toFixed(0)}%${p.alert?' · <span class="hl">预警</span>':''}${st.rev&&a?`；实际 <b>${a.w==null?'—':a.w.toFixed(1)}</b> 分`:''}</p><svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg><p class="note">蓝实线：实际等待　黄虚线：第 ${h} 个半小时的预测　红底：发出预警的时段　白线：当前时刻</p>`;}
+function renderLive(){
+ const sw=L.scen_w[st.scen];
+ $('clockMain').textContent=`${L.days[st.day]} ${pad(Math.floor(st.slot/2))}:${st.slot%2?'30':'00'}`;
+ $('clockSub').textContent=`天气：${L.scen[st.scen]} · ${sw.temperature_2m}°C · 降水 ${sw.precipitation} mm/h · 提前 ${st.h*30} 分钟`;
+ $('ctrl').innerHTML=`<span class="lab">天气</span>`+seg('sc',L.scen.map((s,i)=>[i,s]),st.scen)+seg('dy',[[0,'工作日'],[1,'周末']],st.day)+`<span class="lab">目标时刻</span><input type="range" id="sl" min="0" max="47" value="${st.slot}"><span class="lab">步长</span>`+seg('hz',[[1,'30 分钟'],[2,'60 分钟']],st.h);
+ bindSeg('sc',v=>{st.scen=+v;render();});bindSeg('dy',v=>{st.day=+v;render();});bindSeg('hz',v=>{st.h=+v;render();});
+ $('sl').oninput=e=>{st.slot=+e.target.value;render();};
+ let n=0,p=0,w=0;for(let j=0;j<Z;j++){const v=lv(j);p+=v.p;w+=v.w;if(v.alert)n++;}
+ kpis([['预测上车量（全市）',Math.round(p).toLocaleString(),'单 / 目标半小时'],['区域平均预测等待',(w/Z).toFixed(2),'分钟'],['发出预警',n+' 区','共 235 区']]);
+ legend([[C.alert,'预警'],[shade(.9),'风险较高'],[shade(0),'风险低'],[C.na,'无阈值 / 非研究区']]);
+ const cnt=L.scen.map((_,s)=>{let c=0;const o=st.scen;st.scen=s;for(let j=0;j<Z;j++)if(lv(j).alert)c++;st.scen=o;return c;}),mx=Math.max(5,...cnt);
+ $('info').innerHTML=`<h4>同一时刻，三种天气下的预警区数</h4><div class="bars">`+cnt.map((c,s)=>`<div class="row"><span>${L.scen[s]}</span><span class="t"><span class="f" style="display:block;width:${c/mx*100}%;${s===st.scen?'':'background:#5d6f80'}"></span></span><span>${c} 区</span></div>`).join('')+`</div><p style="margin-top:8px">这里切换的是预设天气，温度和风速等也有变化。不能把预警数的变化单独归因于降雨。</p><p class="note">天气模型只用 2025 年 7 月数据训练，没有平台实时订单；冬季效果未验证。</p>`;}
+function renderMetrics(){
+ $('clockMain').textContent='模型效果';$('clockSub').textContent='三套模型，口径不同';
+ $('ctrl').innerHTML=`<span class="lab">下方指标均为真实运行结果；离线页回放的是同一批模型事先算好的结果。</span>`;
+ kpis([['历史在线模型 F1',R.metrics[1].f1.toFixed(2),'7 月 21–31 日 · 提前 30 分钟'],['天气模型 F1',L.metrics[1].f1.toFixed(2),'7 月 26–31 日 · 提前 30 分钟'],['原始研究 F1','0.50','7 月封存测试 · 全特征']]);
+ const m=R.metrics,lm=L.metrics;
+ $('info').innerHTML=`<table class="m"><tr><th>模型</th><th>提前</th><th class="n">上车 MAE</th><th class="n">等待 MAE</th><th class="n">预警 F1</th></tr>`+
+ `<tr><td>原研究 M1 / C_full</td><td>30 分</td><td class="n">7.86</td><td class="n">0.601</td><td class="n">0.498</td></tr>`+
+ [1,2].map(h=>`<tr><td>历史在线模型（只用上车量）</td><td>${h*30} 分</td><td class="n">${m[h].pickup_mae.toFixed(2)}</td><td class="n">${m[h].wait_mae.toFixed(3)}</td><td class="n">${m[h].f1.toFixed(3)}</td></tr>`).join('')+
+ [1,2].map(h=>`<tr><td>天气模型（时段 + 天气）</td><td>${h*30} 分</td><td class="n">${lm[h].pickup_mae.toFixed(2)}</td><td class="n">${lm[h].wait_mae.toFixed(3)}</td><td class="n">${lm[h].f1.toFixed(3)}</td></tr>`).join('')+
+ `</table><h4 style="margin-top:12px">边界</h4><p class="note" style="color:#a9b7c4">在线模型是独立的轻量模型，不含已观测等待、天气（历史在线）和邻区特征，输入和测试期与原研究不同；7 月数据已用于其训练，不再是封存测试。风险分数未经概率校准。真实部署需授权的实时订单数据、监控与独立的未来测试。</p>`;
+ const rows=[['原研究 M1 / C_full',0.498,0.601,7.86,'#e5484d'],['历史在线模型',m[1].f1,m[1].wait_mae,m[1].pickup_mae,'#f0a33b'],['天气模型',lm[1].f1,lm[1].wait_mae,lm[1].pickup_mae,'#4c8fd6']];
+ const grp=(t,i,mx,f,sub)=>`<h4 style="margin:14px 0 2px">${t}</h4><div class="note" style="margin-bottom:4px">${sub}</div><div class="bars">`+rows.map(r=>`<div class="row" style="grid-template-columns:110px 1fr 56px"><span>${r[0]}</span><span class="t" style="height:16px"><span class="f" style="display:block;width:${r[i]/mx*100}%;background:${r[4]}"></span></span><span>${f(r[i])}</span></div>`).join('')+'</div>';
+ $('mchart').innerHTML=`<div style="font-size:18px;font-weight:700">提前 30 分钟，三套模型对比</div><div class="note">口径不同：原始研究为 7 月封存测试；历史在线模型测试期 7 月 21–31 日；天气模型测试期 7 月 26–31 日</div>`+grp('长等待预警 F1',1,0.6,v=>v.toFixed(2),'越高越好')+grp('等待时长 MAE（分钟）',2,0.9,v=>v.toFixed(3),'越低越好')+grp('上车量 MAE（单 / 半小时）',3,16,v=>v.toFixed(2),'越低越好')+`<p class="note" style="margin-top:14px">在线模型为了能“现场推理”，只用实时可获得的输入，输入和测试期与原研究不同；天气模型没有实时订单，误差最大。</p>`;}
+// ---------- navigation
+function render(){
+ const s=STEPS[st.step],k=s.k;
+ ['map','legend','clockTag'].forEach(id=>$(id).style.display=k==='metrics'?'none':'');$('mchart').style.display=k==='metrics'?'block':'none';
+ $('cover').style.display=k==='cover'?'block':'none';
+ ['head','app'].forEach(id=>$(id).style.display=k==='cover'?'none':'');
+ if(k!=='cover'){$('kicker').textContent=s.kicker;$('title').textContent=s.title;$('question').textContent=s.q;}
+ if(k==='live')renderLive();else if(k==='metrics')renderMetrics();else if(k!=='cover')renderReplay(k);
+ if(k!=='metrics'&&k!=='cover')paint();
+ $('counter').textContent=st.step+' / '+(STEPS.length-1);
+ $('fill').style.width=(st.step/(STEPS.length-1)*100)+'%';
+ $('prev').disabled=st.step===0;$('next').disabled=st.step===STEPS.length-1;
+ document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-current',+b.dataset.s===st.step?'step':'false'));}
+function go(i){stopPlay();i=Math.max(0,Math.min(STEPS.length-1,i));const k=STEPS[i].k;st.step=i;
+ if(k==='run'||k==='step'){st.rev=false;}
+ if(k==='reveal'){st.rev=true;}
+ if(k==='zone'){st.rev=true;}
+ render();}
+function reset(){stopPlay();Object.assign(st,{h:1,issue:DEF.issue,rev:STEPS[st.step].k==='reveal'||STEPS[st.step].k==='zone',zone:null,scen:2,day:0,slot:6});render();}
+const GRP={1:'历史预测回放',5:'天气情景',6:'效果'};
+$('steps').innerHTML=STEPS.slice(1).map((s,i)=>(GRP[i+1]?`<span class="grp">${GRP[i+1]}</span>`:'')+`<button data-s="${i+1}"><small>${i+1}</small>${s.name}</button>`).join('');
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
+$('prev').onclick=()=>go(st.step-1);$('next').onclick=()=>go(st.step+1);$('reset').onclick=reset;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;const k=STEPS[st.step].k;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(st.step+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(st.step-1);}
+ else if(/^[1-6]$/.test(e.key))go(+e.key);else if(e.key==='f'||e.key==='F')$('full').click();else if(e.key==='r'||e.key==='R')reset();
+ else if(e.key===' '&&['step','reveal','zone'].includes(k)){e.preventDefault();stopPlay();advance();}
+ else if((e.key==='v'||e.key==='V')&&['reveal','zone'].includes(k)){st.rev=!st.rev;render();}});
+function fit(){const vp=$('viewport'),s=Math.min(vp.clientWidth/1300,vp.clientHeight/740);$('stage').style.transform=`scale(${s})`;}
+addEventListener('resize',fit);
+(async()=>{fit();buildMap();
+ try{for(const h of [1,2]){A['p'+h]=await dec(R['p'+h],Uint16Array);A['w'+h]=await dec(R['w'+h],Uint16Array);A['r'+h]=await dec(R['r'+h],Float32Array);
+  A['lp'+h]=await dec(L['p'+h],Uint16Array);A['lw'+h]=await dec(L['w'+h],Uint16Array);A['lr'+h]=await dec(L['r'+h],Float32Array);}
+  A.ap=await dec(R.ap,Uint16Array);A.aw=await dec(R.aw,Int16Array);}
+ catch(e){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:10px;left:10px;color:#ff7a7e">当前浏览器无法解压数据，请使用新版 Chrome / Edge 打开。</p>');return;}
+ render();})();
+</script>
+</body>
+</html>

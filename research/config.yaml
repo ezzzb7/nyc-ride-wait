@@ -1,0 +1,62 @@
+# 实验配置：所有切分、阈值规则和模型候选都在这里，代码不写死日期。
+# 路径相对 research/ 目录；数据由 scripts/download_data.py 下载、research/nyc_aggregate.py 汇总。
+data:
+  agg_glob: "../data/agg/agg2_2025-0[1-6].parquet"     # 开发期汇总文件
+  final_agg_glob: "../data/agg/agg2_2025-07.parquet"   # 最终测试期（封存，见 final_test）
+  zone_lookup: ../data/taxi_zone_lookup.csv
+  adjacency: ../data/zone_adjacency.json
+  weather: ../data/weather_nyc_2025.json
+  timezone_note: 纽约当地时间；2025-03-09 02:00 与 02:30 两个时段因夏令时不存在，标为缺失，不计入任何样本
+
+split:                                      # 都按目标时段开始时间划分，含首日、含末日
+  history_only: ["2025-01-01", "2025-01-07"]  # 只为前一周特征提供历史，不作样本
+  train:        ["2025-01-08", "2025-04-30"]
+  validation:   ["2025-05-01", "2025-05-31"]  # 选超参数、选预警阈值
+  exploratory_test: ["2025-06-01", "2025-06-30"]  # 探索性测试：已看过结果，不再作为最终依据
+final_test:
+  period: ["2025-07-01", "2025-07-31"]     # 最终测试，只在 --final 时运行一次；目标值和阈值须在此之前冻结
+  enabled_flag: "--final"
+
+zones:
+  rule: 训练期平均每 30 分钟上车行程量 >= min_mean_pu
+  min_mean_pu: 5
+
+targets:
+  pickup: pu_trips                  # 上车行程量（按上车时段）
+  wait:                             # 请求至上车时长均值（按请求时段，分钟）
+    numerator: req_wait_sum
+    denominator: req_wait_n
+    min_trips: 5                    # 该时段有效等待样本少于 5 条时，目标记为缺失，不参与训练和评价
+long_wait:
+  rule: 时段等待时长均值 >= 该分区训练期等待时长均值的第 90 百分位
+  quantile: 0.90
+  alert_threshold_tuning: 在验证集上选使 F1 最大的告警阈值；不在测试集上调
+
+horizons: [1, 2]                    # 1 = 预测未来 30 分钟时段，2 = 预测 30–60 分钟时段
+
+features:
+  observable_rule: >-
+    在发布时刻 T（目标时段开始时刻减去 (h-1)×30 分钟）只使用 T 之前已经结束的时段的
+    上车量、到达量、以及“在该时段内已完成上车的行程”的等待时长（pu_* 字段）；
+    不使用按请求时段汇总的等待时长作为特征，因为 T 时刻仍有已请求、未上车的行程。
+  lags: [1, 2, 3, 48, 336]          # 以时段计，相对发布时刻
+  rolling: [3, 6]
+  neighbor: 地理相邻分区（taxi_zones 多边形相接，容差 50 英尺）的同期均值
+  weather: 发布时刻所在小时的气温、降水、降雪、风速（Open-Meteo 历史再分析，代替实时观测）
+  missing: 无有效等待样本的时段，等待类特征记为缺失（NaN），由 XGBoost 原生处理，不填 0
+
+models:
+  baselines: {B0: 训练期同分区同星期同时段均值, B1: 发布时刻前最近一个时段的值, B2: 上周同时段}
+  xgboost:
+    M0: 本分区特征
+    M1: 本分区 + 相邻分区特征
+    depth_candidates: [4, 8]        # 只在 30 分钟步长上选深度，60 分钟沿用
+    learning_rate: 0.1
+    max_rounds: 800
+    early_stopping_rounds: 50       # 早停只看验证集
+    n_jobs: 8
+    seed: 42
+  classifier_depth: 6
+  classifiers:                      # 长等待直接分类
+    C_flow: 只用上车量、到达量及其比值、日历、天气（流量代理指标）
+    C_full: C_flow + 已观测等待特征 + 相邻分区
