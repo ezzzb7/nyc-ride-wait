@@ -1,5 +1,7 @@
 # 纽约网约车等待时长预测与长等待预警
 
+**[观看在线天气推理演示（MP4）](demo/online-weather.mp4)** · [下载视频](https://raw.githubusercontent.com/ezzzb7/nyc-ride-wait/main/demo/online-weather.mp4)
+
 基于纽约 TLC 公开的高容量网约车行程数据（2025 年 1–7 月，约 1.41 亿条），在 235 个出租车分区、30 分钟粒度上预测未来 0–30 分钟和 30–60 分钟各区的**上车量**与**平均等待时长**，并提前标出可能出现**长等待**的区域和时段。
 
 项目包含三部分：
@@ -46,6 +48,7 @@
 
 ```
 ├── demo/
+│   ├── online-weather.mp4          在线天气推理演示录像
 │   ├── 网约车长等待预警_演示.html   离线演示页（直接打开）
 │   ├── 长等待预警Demo.html          原研究 7 月逐区回放
 │   ├── template.html               演示页模板
